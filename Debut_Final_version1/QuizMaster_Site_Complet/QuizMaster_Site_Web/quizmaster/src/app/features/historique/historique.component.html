@@ -1,0 +1,40 @@
+<section class="history-page animate-fade">
+  <header class="hist-header">
+    <div>
+      <h2>📜 {{ i18n.t('nav_historique') }}</h2>
+      <p>{{ i18n.t('dernieres_10') }}</p>
+    </div>
+
+    @if (quizService.historique().length > 0) {
+      <button type="button" class="btn btn-danger" (click)="quizService.effacerHistorique()">
+        🗑️ {{ i18n.t('effacer_historique') }}
+      </button>
+    }
+  </header>
+
+  @if (quizService.historique().length === 0) {
+    <div class="empty-hist">
+      <p>{{ i18n.t('historique_vide') }}</p>
+      <a routerLink="/catalogue" class="btn btn-primary">{{ i18n.t('explorer_catalogue') }}</a>
+    </div>
+  } @else {
+    <div class="hist-list">
+      @for (h of quizService.historique(); track h.id) {
+        <div class="hist-item">
+          <div>
+            <span class="mode-tag" [class.exam]="h.mode === 'exam'">
+              {{ h.mode === 'exam' ? '🎓 Exam' : '🧪 Test' }}
+            </span>
+            <h4>{{ h.quizTitre }}</h4>
+            <small>👤 {{ h.pseudo }} • 📅 {{ h.date }}</small>
+          </div>
+
+          <div class="hist-score">
+            <span class="note">{{ h.noteSur20 }}/20</span>
+            <small>{{ h.score }}/{{ h.total }} ({{ h.tauxReussite }}%)</small>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,121 @@
+.results-page {
+  max-width: 800px;
+  margin: 2rem auto;
+}
+
+.score-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 2rem;
+
+  h2 { font-size: 1.6rem; margin-top: 0.5rem; }
+}
+
+.mode-tag {
+  background: var(--secondary-light);
+  color: var(--secondary-hover);
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.player-name {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.grade-circle {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  margin: 0 auto 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid var(--primary);
+  background: var(--primary-light);
+
+  &.fail {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+}
+
+.note-big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+
+  small { font-size: 1rem; font-weight: 600; }
+}
+
+.taux-sub {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.verdict {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.recap-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+
+  h3 { margin-bottom: 0.4rem; }
+}
+
+.recap-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.3rem;
+  border-inline-start: 5px solid var(--success);
+  box-shadow: var(--shadow-sm);
+
+  &.ko {
+    border-inline-start-color: var(--danger);
+  }
+}
+
+.recap-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.user-ans, .right-ans {
+  font-size: 0.92rem;
+}
+
+.right-ans {
+  color: var(--success);
+  margin-top: 0.2rem;
+}
+
+.empty-res {
+  text-align: center;
+  padding: 4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}

@@ -1,0 +1,392 @@
+[
+  {
+    "id": "quiz-angular-17",
+    "titre": "Angular 17+ & Signals",
+    "description": "Maîtrisez les composants standalone, la nouvelle syntaxe @if/@for et la réactivité avec Signals.",
+    "categorie": "Développement Web",
+    "difficulte": "Moyen",
+    "tempsParQuestion": 20,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quelle fonction permet de créer un état réactif modifiable dans Angular 17+ ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "signal()"
+          },
+          {
+            "id": 2,
+            "texte": "computed()"
+          },
+          {
+            "id": 3,
+            "texte": "ngModel()"
+          },
+          {
+            "id": 4,
+            "texte": "observable()"
+          }
+        ],
+        "bonneReponseId": 1,
+        "explication": "signal() crée un signal accessible en lecture et écriture via .set() et .update()."
+      },
+      {
+        "id": 2,
+        "enonce": "Quelle directive remplace *ngFor dans la syntaxe intégrée d'Angular 17+ ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "@loop"
+          },
+          {
+            "id": 2,
+            "texte": "@for"
+          },
+          {
+            "id": 3,
+            "texte": "@each"
+          },
+          {
+            "id": 4,
+            "texte": "@repeat"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "@for avec l'expression obligatoire track améliore les performances de rendu."
+      },
+      {
+        "id": 3,
+        "enonce": "Quel mot-clé est obligatoire dans un bloc @for ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "index"
+          },
+          {
+            "id": 2,
+            "texte": "key"
+          },
+          {
+            "id": 3,
+            "texte": "track"
+          },
+          {
+            "id": 4,
+            "texte": "let"
+          }
+        ],
+        "bonneReponseId": 3,
+        "explication": "track permet à Angular d'identifier chaque élément de la collection."
+      },
+      {
+        "id": 4,
+        "enonce": "Comment injecter un service sans constructeur dans un composant standalone ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "useService()"
+          },
+          {
+            "id": 2,
+            "texte": "inject()"
+          },
+          {
+            "id": 3,
+            "texte": "provide()"
+          },
+          {
+            "id": 4,
+            "texte": "getService()"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "La fonction inject() s'utilise directement dans le contexte d'injection de la classe."
+      },
+      {
+        "id": 5,
+        "enonce": "Quelle classe permet de gérer un tableau dynamique dans un Reactive Form ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "FormGroup"
+          },
+          {
+            "id": 2,
+            "texte": "FormList"
+          },
+          {
+            "id": 3,
+            "texte": "FormArray"
+          },
+          {
+            "id": 4,
+            "texte": "FormCollection"
+          }
+        ],
+        "bonneReponseId": 3,
+        "explication": "FormArray gère une liste dynamique de FormControl ou FormGroup."
+      }
+    ]
+  },
+  {
+    "id": "quiz-ts-strict",
+    "titre": "TypeScript & Programmation Moderne",
+    "description": "Testez vos connaissances sur le typage strict, les interfaces, les génériques et ES2022.",
+    "categorie": "Langages",
+    "difficulte": "Facile",
+    "tempsParQuestion": 15,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quel mot-clé définit un contrat de structure pour un objet en TypeScript ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "struct"
+          },
+          {
+            "id": 2,
+            "texte": "interface"
+          },
+          {
+            "id": 3,
+            "texte": "schema"
+          },
+          {
+            "id": 4,
+            "texte": "model"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "interface permet de typer précisément la forme des objets."
+      },
+      {
+        "id": 2,
+        "enonce": "Quel type représente une valeur qui peut être absente ou indéfinie ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "void"
+          },
+          {
+            "id": 2,
+            "texte": "never"
+          },
+          {
+            "id": 3,
+            "texte": "string | null"
+          },
+          {
+            "id": 4,
+            "texte": "unknown"
+          }
+        ],
+        "bonneReponseId": 3,
+        "explication": "Les types union (string | null) garantissent la sécurité en mode strict."
+      },
+      {
+        "id": 3,
+        "enonce": "Quelle méthode JavaScript transforme chaque élément d'un tableau en un nouveau tableau ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "forEach()"
+          },
+          {
+            "id": 2,
+            "texte": "filter()"
+          },
+          {
+            "id": 3,
+            "texte": "map()"
+          },
+          {
+            "id": 4,
+            "texte": "reduce()"
+          }
+        ],
+        "bonneReponseId": 3,
+        "explication": "map() retourne un nouveau tableau de même longueur avec les éléments transformés."
+      },
+      {
+        "id": 4,
+        "enonce": "Que signifie l'option 'strict: true' dans tsconfig.json ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "Active toutes les vérifications strictes de type"
+          },
+          {
+            "id": 2,
+            "texte": "Interdit l'usage de CSS"
+          },
+          {
+            "id": 3,
+            "texte": "Compresse le code en production"
+          },
+          {
+            "id": 4,
+            "texte": "Désactive les promesses"
+          }
+        ],
+        "bonneReponseId": 1,
+        "explication": "strict: true active strictNullChecks, noImplicitAny, etc."
+      },
+      {
+        "id": 5,
+        "enonce": "Quel opérateur permet d'accéder en sécurité à une propriété potentiellement null ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "??"
+          },
+          {
+            "id": 2,
+            "texte": "?."
+          },
+          {
+            "id": 3,
+            "texte": "::"
+          },
+          {
+            "id": 4,
+            "texte": "=>"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "L'optional chaining (?.) évite les erreurs TypeError si l'objet est null ou undefined."
+      }
+    ]
+  },
+  {
+    "id": "quiz-algo-bdd",
+    "titre": "Architecture Web, Réseaux & SQL",
+    "description": "Évaluez vos acquis en protocoles HTTP, bases de données relationnelles et stockage local.",
+    "categorie": "Informatique",
+    "difficulte": "Difficile",
+    "tempsParQuestion": 25,
+    "questions": [
+      {
+        "id": 1,
+        "enonce": "Quel code de statut HTTP indique qu'une ressource n'a pas été trouvée ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "200"
+          },
+          {
+            "id": 2,
+            "texte": "403"
+          },
+          {
+            "id": 3,
+            "texte": "404"
+          },
+          {
+            "id": 4,
+            "texte": "500"
+          }
+        ],
+        "bonneReponseId": 3,
+        "explication": "404 Not Found signifie que le serveur ne trouve pas la ressource demandée."
+      },
+      {
+        "id": 2,
+        "enonce": "Quelle méthode permet de stocker un objet JSON dans localStorage ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "localStorage.save(obj)"
+          },
+          {
+            "id": 2,
+            "texte": "localStorage.setItem(key, JSON.stringify(obj))"
+          },
+          {
+            "id": 3,
+            "texte": "localStorage.push(key, obj)"
+          },
+          {
+            "id": 4,
+            "texte": "localStorage.write(obj)"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "localStorage ne stocke que des chaînes de caractères, d'où l'usage de JSON.stringify()."
+      },
+      {
+        "id": 3,
+        "enonce": "En SQL, quelle clause permet de filtrer les résultats après un GROUP BY ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "WHERE"
+          },
+          {
+            "id": 2,
+            "texte": "HAVING"
+          },
+          {
+            "id": 3,
+            "texte": "ORDER BY"
+          },
+          {
+            "id": 4,
+            "texte": "DISTINCT"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "HAVING filtre les groupes créés par GROUP BY, contrairement à WHERE qui filtre les lignes."
+      },
+      {
+        "id": 4,
+        "enonce": "Quel mécanisme permet de charger un module ou composant Angular uniquement à la demande ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "Eager Loading"
+          },
+          {
+            "id": 2,
+            "texte": "Lazy Loading (loadComponent)"
+          },
+          {
+            "id": 3,
+            "texte": "Pre-rendering"
+          },
+          {
+            "id": 4,
+            "texte": "Data Binding"
+          }
+        ],
+        "bonneReponseId": 2,
+        "explication": "loadComponent réduit la taille du bundle initial en chargeant la route dynamiquement."
+      },
+      {
+        "id": 5,
+        "enonce": "Quel attribut HTML active l'affichage de droite à gauche pour la langue arabe ?",
+        "reponses": [
+          {
+            "id": 1,
+            "texte": "align='right'"
+          },
+          {
+            "id": 2,
+            "texte": "lang='rtl'"
+          },
+          {
+            "id": 3,
+            "texte": "dir='rtl'"
+          },
+          {
+            "id": 4,
+            "texte": "text='arabic'"
+          }
+        ],
+        "bonneReponseId": 3,
+        "explication": "dir='rtl' (Right-To-Left) inverse automatiquement la direction du flux de mise en page."
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+<section class="hero animate-fade">
+  <div class="hero-badge">✨ Angular 17+ • Standalone & Signals</div>
+  <h1>{{ i18n.t('hero_titre') }}</h1>
+  <p class="hero-sub">{{ i18n.t('hero_sous_titre') }}</p>
+
+  <div class="hero-cta">
+    <a routerLink="/catalogue" class="btn btn-primary">🚀 {{ i18n.t('explorer_catalogue') }}</a>
+    <a routerLink="/creer" class="btn btn-secondary">➕ {{ i18n.t('creer_quiz') }}</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-val">{{ totalQuizzes() }}</span>
+      <span class="stat-lbl">{{ i18n.t('quiz_disponibles') }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-val">2</span>
+      <span class="stat-lbl">Quiz Test & Quiz Exam</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-val">{{ totalParties() }}</span>
+      <span class="stat-lbl">{{ i18n.t('parties_jouees') }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="modes-showcase animate-fade">
+  <div class="mode-card">
+    <div class="mode-icon test-icon">🧪</div>
+    <h3>{{ i18n.t('mode_test') }}</h3>
+    <p>{{ i18n.t('desc_mode_test') }}</p>
+  </div>
+  <div class="mode-card">
+    <div class="mode-icon exam-icon">🎓</div>
+    <h3>{{ i18n.t('mode_exam') }}</h3>
+    <p>{{ i18n.t('desc_mode_exam') }}</p>
+  </div>
+</section>

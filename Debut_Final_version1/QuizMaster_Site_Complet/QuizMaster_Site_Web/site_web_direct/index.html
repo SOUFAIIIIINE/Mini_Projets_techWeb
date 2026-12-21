@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuizMaster — Plateforme Interactive de Quiz & Examens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#accueil" class="brand" data-nav="accueil">
+        <span class="brand-logo">⚡</span>
+        <span>Quiz<strong>Master</strong></span>
+      </a>
+
+      <nav class="nav-links">
+        <button type="button" class="nav-btn active" data-nav="accueil" data-i18n="nav_accueil">Accueil</button>
+        <button type="button" class="nav-btn" data-nav="catalogue" data-i18n="nav_catalogue">Catalogue</button>
+        <button type="button" class="nav-btn" data-nav="creer" data-i18n="nav_creer">Créer un Quiz</button>
+        <button type="button" class="nav-btn" data-nav="historique" data-i18n="nav_historique">Historique</button>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="lang-switcher" role="group" aria-label="Langue">
+          <button type="button" class="lang-btn active" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <button type="button" id="themeToggle" class="theme-btn" title="Thème clair / sombre">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content" id="appRoot"></main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>QuizMaster © 2026-2027 • EST Tétouan — Département Génie Informatique</p>
+    </div>
+  </footer>
+
+  <!-- Modal Pseudo & Mode -->
+  <div id="launchModal" class="modal-backdrop hidden">
+    <div class="modal-box animate-fade">
+      <div id="modalModeBadge" class="modal-badge">🧪 Quiz Test</div>
+      <h3 id="modalQuizTitle">Titre du Quiz</h3>
+      <p id="modalModeDesc" class="modal-info"></p>
+      <div class="form-group">
+        <label for="pseudoInput" data-i18n="votre_pseudo">Votre pseudo (pour le classement)</label>
+        <input type="text" id="pseudoInput" class="input-control" placeholder="Ex: Soufyane" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="cancelLaunchBtn" class="btn btn-outline" data-i18n="annuler">Annuler</button>
+        <button type="button" id="confirmLaunchBtn" class="btn btn-primary" data-i18n="commencer">Commencer →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

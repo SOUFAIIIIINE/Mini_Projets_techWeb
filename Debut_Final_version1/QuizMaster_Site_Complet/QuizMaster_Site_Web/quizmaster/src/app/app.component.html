@@ -1,0 +1,32 @@
+<header class="navbar">
+  <div class="container nav-inner">
+    <a routerLink="/" class="brand">
+      <span class="brand-logo">⚡</span>
+      <span>Quiz<strong>Master</strong></span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ i18n.t('nav_accueil') }}</a>
+      <a routerLink="/catalogue" routerLinkActive="active">{{ i18n.t('nav_catalogue') }}</a>
+      <a routerLink="/creer" routerLinkActive="active">{{ i18n.t('nav_creer') }}</a>
+      <a routerLink="/historique" routerLinkActive="active">{{ i18n.t('nav_historique') }}</a>
+    </nav>
+
+    <div class="nav-controls">
+      <app-langue-selector />
+      <button type="button" class="theme-btn" (click)="toggleDarkMode()" [title]="i18n.t('theme_toggle')">
+        {{ darkMode() ? '☀️' : '🌙' }}
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container main-content">
+  <router-outlet />
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>QuizMaster © 2026-2027 • EST Tétouan — Département Génie Informatique</p>
+  </div>
+</footer>

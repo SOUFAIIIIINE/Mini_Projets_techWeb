@@ -1,0 +1,47 @@
+<article class="quiz-card">
+  <div class="card-top">
+    <span class="cat-pill">{{ quiz.categorie }}</span>
+    <span class="badge" [class]="getBadgeClass()">{{ quiz.difficulte }}</span>
+  </div>
+
+  <h3 class="card-title">{{ quiz.titre }}</h3>
+  <p class="card-desc">{{ quiz.description }}</p>
+
+  <div class="card-meta">
+    <span>📝 {{ quiz.questions.length }} {{ i18n.t('questions') }}</span>
+    <span>⏱️ {{ quiz.tempsParQuestion }}s / Q</span>
+  </div>
+
+  <div class="mode-actions">
+    <button type="button" class="btn btn-outline mode-btn" (click)="lancer.emit({ quiz, mode: 'test' })">
+      🧪 {{ i18n.t('mode_test') }}
+    </button>
+    <button type="button" class="btn btn-primary mode-btn" (click)="lancer.emit({ quiz, mode: 'exam' })">
+      🎓 {{ i18n.t('mode_exam') }}
+    </button>
+  </div>
+
+  <div class="card-footer">
+    <button type="button" class="link-btn" (click)="voirTop = !voirTop">
+      🏆 {{ i18n.t('top5') }} ({{ topClassement.length }})
+    </button>
+    <button type="button" class="link-btn" (click)="exporter.emit(quiz)" title="Exporter JSON">
+      ⬇️ JSON
+    </button>
+  </div>
+
+  @if (voirTop) {
+    <div class="mini-leaderboard animate-fade">
+      @if (topClassement.length === 0) {
+        <p class="empty-top">{{ i18n.t('aucun_score') }}</p>
+      } @else {
+        @for (item of topClassement; track $index) {
+          <div class="top-row">
+            <span>#{{ $index + 1 }} <strong>{{ item.pseudo }}</strong> <small>({{ item.mode === 'exam' ? 'Exam' : 'Test' }})</small></span>
+            <span class="top-score">{{ item.noteSur20 }}/20</span>
+          </div>
+        }
+      }
+    </div>
+  }
+</article>

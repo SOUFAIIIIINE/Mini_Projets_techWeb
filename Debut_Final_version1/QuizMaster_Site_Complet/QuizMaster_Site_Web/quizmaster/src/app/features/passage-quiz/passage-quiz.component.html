@@ -1,0 +1,90 @@
+@if (quiz(); as q) {
+  <section class="passage-container animate-fade">
+    <div class="quiz-topbar">
+      <div>
+        <span class="mode-pill" [class.exam]="mode() === 'exam'">
+          {{ mode() === 'exam' ? '🎓 ' + i18n.t('mode_exam') : '🧪 ' + i18n.t('mode_test') }}
+        </span>
+        <h2>{{ q.titre }}</h2>
+      </div>
+
+      <div class="hud-stats">
+        @if (mode() === 'test') {
+          <div class="score-pill">⭐ {{ scoreCourant() }} / {{ q.questions.length }}</div>
+        } @else {
+          <div class="score-pill exam-lock">🔒 {{ i18n.t('note_a_la_fin') }}</div>
+        }
+
+        <div class="timer-box" [class.critical]="timerService.estCritique()">
+          ⏱️ {{ timerService.tempsRestant() }}s
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-header">
+      <span>{{ i18n.t('question') }} {{ indexCourant() + 1 }} / {{ q.questions.length }}</span>
+      <span>👤 {{ pseudo() }}</span>
+    </div>
+    <app-barre-progression [actuel]="indexCourant() + 1" [total]="q.questions.length" />
+
+    @if (questionCourante(); as quest) {
+      <div class="question-card animate-fade">
+        <h3 class="question-text">{{ quest.enonce }}</h3>
+
+        <div class="options-list">
+          @for (rep of quest.reponses; track rep.id; let idx = $index) {
+            <button
+              type="button"
+              class="option-btn"
+              [disabled]="enAttenteCorrection() || correctionVisible()"
+              [class.selected]="reponseSelectionneeId() === rep.id && !correctionVisible()"
+              [class.correct]="correctionVisible() && rep.id === quest.bonneReponseId"
+              [class.wrong]="correctionVisible() && reponseSelectionneeId() === rep.id && rep.id !== quest.bonneReponseId"
+              (click)="choisirReponse(rep.id)">
+              <span class="opt-letter">{{ ['A', 'B', 'C', 'D'][idx] }}</span>
+              <span class="opt-text">{{ rep.texte }}</span>
+              @if (correctionVisible() && rep.id === quest.bonneReponseId) {
+                <span class="opt-icon">✅</span>
+              }
+              @if (correctionVisible() && reponseSelectionneeId() === rep.id && rep.id !== quest.bonneReponseId) {
+                <span class="opt-icon">❌</span>
+              }
+            </button>
+          }
+        </div>
+
+        @if (enAttenteCorrection()) {
+          <div class="exam-suspense-box animate-fade">
+            <span class="spinner"></span>
+            <span>{{ i18n.t('verification_exam') }}</span>
+          </div>
+        }
+
+        @if (correctionVisible()) {
+          <div class="feedback-banner animate-fade"
+               [class.is-ok]="reponseSelectionneeId() === quest.bonneReponseId"
+               [class.is-ko]="reponseSelectionneeId() !== quest.bonneReponseId">
+            <div>
+              <strong>
+                @if (tempsExpiré()) {
+                  ⏰ {{ i18n.t('temps_ecoule') }}
+                } @else if (reponseSelectionneeId() === quest.bonneReponseId) {
+                  🎉 {{ i18n.t('bonne_reponse') }}
+                } @else {
+                  💡 {{ i18n.t('mauvaise_reponse') }}
+                }
+              </strong>
+              @if (quest.explication) {
+                <p class="explication">{{ quest.explication }}</p>
+              }
+            </div>
+
+            <button type="button" class="btn btn-primary" (click)="questionSuivante()">
+              {{ estDerniereQuestion() ? i18n.t('voir_note') : i18n.t('suivant') }} →
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </section>
+}

@@ -1,0 +1,50 @@
+@if (quizService.dernierResultat(); as res) {
+  <section class="results-page animate-fade">
+    <div class="score-hero">
+      <span class="mode-tag">{{ res.mode === 'exam' ? '🎓 Quiz Exam' : '🧪 Quiz Test' }}</span>
+      <h2>{{ res.quizTitre }}</h2>
+      <p class="player-name">👤 {{ res.pseudo }} • {{ res.date }}</p>
+
+      <div class="grade-circle" [class.pass]="res.noteSur20 >= 10" [class.fail]="res.noteSur20 < 10">
+        <span class="note-big">{{ res.noteSur20 }}<small>/20</small></span>
+        <span class="taux-sub">{{ res.score }}/{{ res.total }} ({{ res.tauxReussite }}%)</span>
+      </div>
+
+      <p class="verdict">
+        @if (res.noteSur20 >= 16) {
+          🏆 {{ i18n.t('mention_excellent') }}
+        } @else if (res.noteSur20 >= 10) {
+          ✅ {{ i18n.t('mention_reussi') }}
+        } @else {
+          📚 {{ i18n.t('mention_echec') }}
+        }
+      </p>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" (click)="rejouer()">🔄 {{ i18n.t('rejouer') }}</button>
+        <a routerLink="/catalogue" class="btn btn-outline">📚 {{ i18n.t('retour_catalogue') }}</a>
+      </div>
+    </div>
+
+    <div class="recap-section">
+      <h3>📋 {{ i18n.t('recap_reponses') }}</h3>
+      @for (item of res.details; track item.questionId; let i = $index) {
+        <div class="recap-card" [class.ok]="item.estCorrecte" [class.ko]="!item.estCorrecte">
+          <div class="recap-header">
+            <strong>Q{{ i + 1 }}. {{ item.enonce }}</strong>
+            <span>{{ item.estCorrecte ? '✅' : '❌' }}</span>
+          </div>
+          <p class="user-ans">{{ i18n.t('votre_reponse') }} : <strong>{{ item.reponseChoisieTexte }}</strong></p>
+          @if (!item.estCorrecte) {
+            <p class="right-ans">{{ i18n.t('solution') }} : <strong>{{ item.bonneReponseTexte }}</strong></p>
+          }
+        </div>
+      }
+    </div>
+  </section>
+} @else {
+  <div class="empty-res">
+    <p>{{ i18n.t('aucun_resultat') }}</p>
+    <a routerLink="/catalogue" class="btn btn-primary">{{ i18n.t('retour_catalogue') }}</a>
+  </div>
+}

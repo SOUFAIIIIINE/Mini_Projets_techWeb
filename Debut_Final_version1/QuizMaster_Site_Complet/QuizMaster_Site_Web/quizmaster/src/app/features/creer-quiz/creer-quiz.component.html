@@ -1,0 +1,101 @@
+<section class="create-page animate-fade">
+  <header class="page-head">
+    <h2>✍️ {{ i18n.t('creer_quiz') }}</h2>
+    <p>{{ i18n.t('min_5_questions') }}</p>
+  </header>
+
+  <form [formGroup]="quizForm" (ngSubmit)="soumettre()" class="quiz-form">
+    <div class="meta-card">
+      <div class="grid-2">
+        <div class="field">
+          <label>{{ i18n.t('titre_quiz') }} *</label>
+          <input type="text" formControlName="titre" placeholder="Ex: Fondamentaux Angular 18" />
+        </div>
+
+        <div class="field">
+          <label>{{ i18n.t('categorie') }} *</label>
+          <input type="text" formControlName="categorie" placeholder="Ex: Développement Web" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>{{ i18n.t('description') }} *</label>
+        <input type="text" formControlName="description" placeholder="Courte description du quiz..." />
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>{{ i18n.t('difficulte') }} *</label>
+          <select formControlName="difficulte">
+            <option value="Facile">Facile</option>
+            <option value="Moyen">Moyen</option>
+            <option value="Difficile">Difficile</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>{{ i18n.t('temps_question') }} (sec) *</label>
+          <input type="number" formControlName="tempsParQuestion" min="5" max="120" />
+        </div>
+      </div>
+    </div>
+
+    <div formArrayName="questions" class="questions-list">
+      @for (qCtrl of questions.controls; track $index; let i = $index) {
+        <div [formGroupName]="i" class="q-builder-card">
+          <div class="q-head">
+            <h4>{{ i18n.t('question') }} #{{ i + 1 }}</h4>
+            @if (questions.length > 5) {
+              <button type="button" class="btn btn-danger btn-sm" (click)="supprimerQuestion(i)">🗑️</button>
+            }
+          </div>
+
+          <div class="field">
+            <label>{{ i18n.t('enonce') }} *</label>
+            <input type="text" formControlName="enonce" placeholder="Posez votre question ici..." />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Choix 1 *</label>
+              <input type="text" formControlName="choix1" />
+            </div>
+            <div class="field">
+              <label>Choix 2 *</label>
+              <input type="text" formControlName="choix2" />
+            </div>
+            <div class="field">
+              <label>Choix 3 *</label>
+              <input type="text" formControlName="choix3" />
+            </div>
+            <div class="field">
+              <label>Choix 4 *</label>
+              <input type="text" formControlName="choix4" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>{{ i18n.t('bonne_reponse_num') }} *</label>
+              <select formControlName="bonneReponseId">
+                <option [value]="1">Choix 1</option>
+                <option [value]="2">Choix 2</option>
+                <option [value]="3">Choix 3</option>
+                <option [value]="4">Choix 4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>{{ i18n.t('explication_opt') }}</label>
+              <input type="text" formControlName="explication" placeholder="Pourquoi cette réponse est correcte ?" />
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="form-footer">
+      <button type="button" class="btn btn-outline" (click)="ajouterQuestion()">➕ {{ i18n.t('ajouter_question') }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="quizForm.invalid">💾 {{ i18n.t('enregistrer_quiz') }}</button>
+    </div>
+  </form>
+</section>

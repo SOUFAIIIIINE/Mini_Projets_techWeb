@@ -1,0 +1,86 @@
+<section class="catalogue-page animate-fade">
+  <header class="page-header">
+    <div>
+      <h2>📚 {{ i18n.t('nav_catalogue') }}</h2>
+      <p>{{ i18n.t('catalogue_sub') }}</p>
+    </div>
+
+    <label class="btn btn-outline import-btn">
+      ⬆️ {{ i18n.t('importer_json') }}
+      <input type="file" accept=".json" (change)="importerFichier($event)" hidden>
+    </label>
+  </header>
+
+  @if (messageImport()) {
+    <div class="alert-banner">{{ messageImport() }}</div>
+  }
+
+  <div class="filters-bar">
+    <input
+      type="text"
+      class="input-control"
+      [placeholder]="i18n.t('rechercher')"
+      [ngModel]="recherche()"
+      (ngModelChange)="recherche.set($event)" />
+
+    <select class="input-control" [ngModel]="filtreCategorie()" (ngModelChange)="filtreCategorie.set($event)">
+      @for (cat of categories(); track cat) {
+        <option [value]="cat">{{ cat === 'Toutes' ? i18n.t('toutes_categories') : cat }}</option>
+      }
+    </select>
+
+    <select class="input-control" [ngModel]="filtreDifficulte()" (ngModelChange)="filtreDifficulte.set($event)">
+      <option value="Toutes">{{ i18n.t('toutes_difficultes') }}</option>
+      <option value="Facile">Facile</option>
+      <option value="Moyen">Moyen</option>
+      <option value="Difficile">Difficile</option>
+    </select>
+  </div>
+
+  <div class="quiz-grid">
+    @for (quiz of quizzesFiltres(); track quiz.id) {
+      <app-carte-quiz
+        [quiz]="quiz"
+        [topClassement]="quizService.getClassementQuiz(quiz.id)"
+        (lancer)="ouvrirModalLancement($event)"
+        (exporter)="quizService.exporterQuizJson($event)" />
+    } @empty {
+      <div class="empty-state">
+        <p>{{ i18n.t('aucun_quiz_trouve') }}</p>
+      </div>
+    }
+  </div>
+
+  @if (quizSelectionne(); as q) {
+    <div class="modal-backdrop" (click)="fermerModal()">
+      <div class="modal-box animate-fade" (click)="$event.stopPropagation()">
+        <div class="modal-badge" [class.exam]="modeSelectionne() === 'exam'">
+          {{ modeSelectionne() === 'exam' ? '🎓 ' + i18n.t('mode_exam') : '🧪 ' + i18n.t('mode_test') }}
+        </div>
+        <h3>{{ q.titre }}</h3>
+        <p class="modal-info">
+          @if (modeSelectionne() === 'exam') {
+            {{ i18n.t('info_exam_modal') }}
+          } @else {
+            {{ i18n.t('info_test_modal') }}
+          }
+        </p>
+
+        <div class="form-group">
+          <label>{{ i18n.t('votre_pseudo') }}</label>
+          <input
+            type="text"
+            class="input-control"
+            [ngModel]="pseudoJoueur()"
+            (ngModelChange)="pseudoJoueur.set($event)"
+            placeholder="Ex: Soufyane" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="fermerModal()">{{ i18n.t('annuler') }}</button>
+          <button type="button" class="btn btn-primary" (click)="demarrerPartie()">{{ i18n.t('commencer') }} →</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>
